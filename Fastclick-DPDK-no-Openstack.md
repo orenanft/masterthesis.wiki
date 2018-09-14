@@ -50,7 +50,7 @@ sudo ip netns exec qrouter-84c5e6ed-f48e-4c2e-a3b5-7076031ea835 ssh -i key.pem u
 export RTE_SDK=$HOME/dpdk
 export RTE_TARGET=x86_64-native-linuxapp-gcc
 ```
-5.  Execute o comando source no arquivo para carregar as variáveis de ambiente.
+5.  Execute o comando **source** no arquivo para carregar as variáveis de ambiente.
 6.  Dentro da pasta do dpdk há um assitente de instalação em **tools/dpdk-setup.sh**. Execute-o.
     *  Para compilar o dpdk execute o **item 13**
     *  Saia do assistente com o **item 33**, entre na pasta criada(x86_64-native-linuxapp-gcc) e execute o comando `make`
