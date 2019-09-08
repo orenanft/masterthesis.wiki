@@ -60,7 +60,7 @@ export RTE_TARGET=x86_64-native-linuxapp-gcc
 
 ### Instalando o Fastclick
 
-Com o dpdk instalado e configurado, é o omento de configurar o fastclick.
+Com o dpdk instalado e configurado, é o momento de configurar o fastclick.
 1.  [Clone](git clone https://github.com/tbarbette/fastclick/) o repositório do fastclick
 2.  Instale a biblioteca zlib1g-dev: ```apt install zlib1g-dev```
 3.  Entre na pasta e execute-o com o dpdk: 
