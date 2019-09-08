@@ -61,7 +61,7 @@ export RTE_TARGET=x86_64-native-linuxapp-gcc
 ### Instalando o Fastclick
 
 Com o dpdk instalado e configurado, é o omento de configurar o fastclick.
-1.  [Clone](https://github.com/ftlabs/fastclick) o repositório do fastclick
+1.  [Clone](git clone https://github.com/tbarbette/fastclick/) o repositório do fastclick
 2.  Entre na pasta e execute-o com o dpdk: 
 ```
 ./configure --enable-multithread --disable-linuxmodule --enable-intel-cpu --enable-user-multithread --verbose CFLAGS="-g -O3" CXXFLAGS="-g -std=gnu++11 -O3" --disable-dynamic-linking --enable-poll --enable-bound-port-transfer --enable-dpdk --enable-batch --with-netmap=no --enable-zerocopy --enable-dpdk-pool --disable-dpdk-packet
