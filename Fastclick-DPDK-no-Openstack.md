@@ -36,7 +36,8 @@ Com o openstack instalado, acesse o horizon e crie uma imagem da distro que pref
 
 Acesse a máquina virtual, em nosso caso estamos utilizando uma cloud image do ubuntu 16.04.5. Para isso, é necessário ter configurado no mínimo 3 redes (publica, tenant e management), e um roteador no Openstack. O acesso a uma VM no openstack se dá através dos namespaces do Linux, por exemplo: 
 ```
-sudo ip netns exec qrouter-84c5e6ed-f48e-4c2e-a3b5-7076031ea835 ssh -i key.pem ubuntu@192.168.120.7
+sudo ip netns exec qrouter-84c5e6ed-f48e-4c2e-a3b5-7076031ea835 \
+ssh -i key.pem ubuntu@192.168.120.7
 ```
 , onde q-router* é o id do roteador openstack, key.pem é a chave privada criada no openstack, e 192.168.120.7 é o endereço da VM na rede management.
 
@@ -65,7 +66,11 @@ Com o dpdk instalado e configurado, é o momento de configurar o fastclick.
 2.  Instale a biblioteca zlib1g-dev: ```apt install zlib1g-dev```
 3.  Entre na pasta e execute-o com o dpdk: 
 ```
-./configure --enable-multithread --disable-linuxmodule --enable-intel-cpu --enable-user-multithread --verbose CFLAGS="-g -O3" CXXFLAGS="-g -std=gnu++11 -O3" --disable-dynamic-linking --enable-poll --enable-bound-port-transfer --enable-dpdk --enable-batch --with-netmap=no --enable-zerocopy --enable-dpdk-pool --disable-dpdk-packet
+./configure --enable-multithread --disable-linuxmodule --enable-intel-cpu \
+--enable-user-multithread --verbose CFLAGS="-g -O3" CXXFLAGS="-g -std=gnu++11 -O3" \
+--disable-dynamic-linking --enable-poll --enable-bound-port-transfer --enable-dpdk \
+--enable-batch --with-netmap=no --enable-zerocopy --enable-dpdk-pool \
+--disable-dpdk-packet
 ```
 3.  Crie o seu arquivo (.click) e execute: ```sudo bin/click --dpdk -- /caminho/para/arquivo.click```
     
